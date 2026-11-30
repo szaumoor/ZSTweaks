@@ -768,50 +768,43 @@ END
 
 DEFINE_PATCH_FUNCTION ALTER_CRE
 INT_VAR
+    /////
     name                = "-2"
     tooltip             = "-2"
     name_tooltip        = "-2"
+
     //////
     flags               = "-1"
     animation           = "-1"
     status              = "-1"
+
     //////
     ac_natural          = "-999"
     ac_natural_plus     = 0
-
-    /////
     ac_effective        = "-999"
     ac_effective_plus   = 0
-    /////
-
     ac                  = "-9999"
     ac_plus             = "-9999"
-
-    //////
-
     ac_crushing         = "-999"
     ac_missile          = "-999"
     ac_piercing         = "-999"
     ac_slashing         = "-999"
 
     //////
-
+    health              = "-1"
+    max_health          = "-1"
     current_health      = "-1"
+    health_plus         = 0
+    max_health_plus     = 0
     current_health_plus = 0
 
     /////
-    max_health          = "-1"
-    max_health_plus     = 0
-
-    //////
-    health              = "-1"
-    health_plus         = 0
-
-    /////
+    lore                = "-1"
+    apr                 = "-1"
     thac0               = "-129"
     thac0_plus          = 0
-    /////
 
+    /////
     fire_resist        = "-129"
     cold_resist        = "-129"
     electricity_resist = "-129"
@@ -825,56 +818,78 @@ INT_VAR
     missile_resist     = "-129"
 
     /////
+    hide_shadows       = "-1"
+    move_silently      = "-1"
+    pickpocket         = "-1"
+    find_traps         = "-1"
+    set_traps          = "-1"
+    detect_illusion    = "-1"
+    open_locks         = "-1"
+
+    /////
     class               = "-1"
+    kit                 = "-1"
     alignment           = "-1"
     race                = "-1"
-    class               = "-1"
+    specific            = "-1"
     general             = "-1"
+    gender              = "-1"
+    sex                 = "-1"
 
     /////
     save_vs_death       = "-999"
-    save_vs_rod         = "-999"
-    save_vs_poly        = "-999"
-    save_vs_breath      = "-999"
-    save_vs_spell       = "-999"
-
     save_vs_death_plus  = 0
+    save_vs_rod         = "-999"
     save_vs_rod_plus    = 0
+    save_vs_poly        = "-999"
     save_vs_poly_plus   = 0
+    save_vs_breath      = "-999"
     save_vs_breath_plus = 0
+    save_vs_spell       = "-999"
     save_vs_spell_plus  = 0
-
     save_vs_all_plus    = 0
-    //////
 
+    //////
     level_1             = "-1"
     level_2             = "-1"
     level_3             = "-1"
-    /////
 
+    /////
     strength            = "-1"
     strength_ex         = "-1"
-
     strength_plus       = "-1"
     strength_ex_plus    = "-1"
-
     dexterity = "-1"
     dexterity_plus = "-1"
-
     constitution = "-1"
     constitution_plus = "-1"
-
     intelligence = "-1"
     intelligence_plus = "-1"
-
     wisdom = "-1"
     wisdom_plus = "-1"
-
     charisma = "-1"
     charisma_plus = "-1"
 
+    /////
+    parse_warnings = 1
+
 STR_VAR
+    /////
     dialog = ~none~
+
+    /////
+    general_script = ~none~
+    default_script = ~none~
+    override_script = ~none~
+    race_script = ~none~
+    script_name = ~none~
+
+    /////
+    class_name    = ~none~
+    kit_name      = ~none~
+    general_name  = ~none~
+    specific_name = ~none~
+    gender_name   = ~none~
 BEGIN
     PATCH_IF zs_debug BEGIN
         LPF CHECK_EXTENSION STR_VAR extension = "CRE" END
@@ -965,6 +980,18 @@ BEGIN
         WRITE_SHORT 0x50 ac_crushing
     END
 
+    PATCH_IF gender > "-1" BEGIN
+        WRITE_BYTE 0x275 gender
+    END ELSE PATCH_IF gender < "-1" BEGIN
+        PATCH_FAIL "[FAIL]: Passed a non-default (-1) negative value to gender"
+    END
+
+    PATCH_IF sex > "-1" BEGIN
+        WRITE_BYTE 0x237 sex
+    END ELSE PATCH_IF sex < "-1" BEGIN
+        PATCH_FAIL "[FAIL]: Passed a non-default (-1) negative value to sex"
+    END
+
     PATCH_IF current_health > "-1" BEGIN
         WRITE_SHORT 0x24 current_health
     END ELSE PATCH_IF current_health < "-1" BEGIN
@@ -997,6 +1024,14 @@ BEGIN
         WRITE_SHORT 0x26 (THIS + health_plus)
     END
 
+    PATCH_IF apr >= 0 AND apr <= 10 BEGIN
+        WRITE_BYTE 0x53 apr
+    END ELSE BEGIN
+        PATCH_IF apr != "-1" BEGIN
+            PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to apr (valid values are between 0 to 10)"
+        END
+    END
+
     PATCH_IF thac0 >= "-128" AND thac0 <= 127 BEGIN
         WRITE_BYTE 0x52 thac0
     END ELSE BEGIN
@@ -1007,6 +1042,70 @@ BEGIN
 
     PATCH_IF thac0_plus != 0 BEGIN
         WRITE_BYTE 0x52 (THIS + thac0_plus)
+    END
+
+    PATCH_IF hide_shadows >= 0 AND hide_shadows <= 255 BEGIN
+        WRITE_BYTE 0x45 hide_shadows
+    END ELSE BEGIN
+        PATCH_IF hide_shadows != "-1" BEGIN
+            PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to hide_shadows (valid values are between 0 to 255)"
+        END
+    END
+
+    PATCH_IF detect_illusion >= 0 AND detect_illusion <= 255 BEGIN
+        WRITE_BYTE 0x64 detect_illusion
+    END ELSE BEGIN
+        PATCH_IF detect_illusion != "-1" BEGIN
+            PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to detect_illusion (valid values are between 0 to 255)"
+        END
+    END
+
+    PATCH_IF set_traps >= 0 AND set_traps <= 255 BEGIN
+        WRITE_BYTE 0x65 set_traps
+    END ELSE BEGIN
+        PATCH_IF set_traps != "-1" BEGIN
+            PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to set_traps (valid values are between 0 to 255)"
+        END
+    END
+
+    PATCH_IF lore >= 0 AND lore <= 255 BEGIN
+        WRITE_BYTE 0x66 lore
+    END ELSE BEGIN
+        PATCH_IF lore != "-1" BEGIN
+            PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to lore (valid values are between 0 to 255)"
+        END
+    END
+
+    PATCH_IF open_locks >= 0 AND open_locks <= 255 BEGIN
+        WRITE_BYTE 0x67 open_locks
+    END ELSE BEGIN
+        PATCH_IF open_locks != "-1" BEGIN
+            PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to open_locks (valid values are between 0 to 255)"
+        END
+    END
+
+    PATCH_IF move_silently >= 0 AND move_silently <= 255 BEGIN
+        WRITE_BYTE 0x68 move_silently
+    END ELSE BEGIN
+        PATCH_IF move_silently != "-1" BEGIN
+            PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to move_silently (valid values are between 0 to 255)"
+        END
+    END
+
+    PATCH_IF find_traps >= 0 AND find_traps <= 255 BEGIN
+        WRITE_BYTE 0x69 find_traps
+    END ELSE BEGIN
+        PATCH_IF find_traps != "-1" BEGIN
+            PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to find_traps (valid values are between 0 to 255)"
+        END
+    END
+
+    PATCH_IF pickpocket >= 0 AND pickpocket <= 255 BEGIN
+        WRITE_BYTE 0x6a pickpocket
+    END ELSE BEGIN
+        PATCH_IF pickpocket != "-1" BEGIN
+            PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to pickpocket (valid values are between 0 to 255)"
+        END
     END
 
     PATCH_IF fire_resist != "-129" BEGIN
@@ -1077,6 +1176,19 @@ BEGIN
         PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to class (valid values are between 0 to 255)"
     END
 
+    PATCH_IF specific > "-1" AND specific <= 255 BEGIN
+        WRITE_BYTE 0x273 specific
+    END ELSE PATCH_IF specific < "-1" BEGIN
+        PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to specific (valid values are between 0 to 255)"
+    END
+
+    PATCH_IF kit > "-1" BEGIN
+        WRITE_SHORT 0x244 ((kit >> 16) & 0xFFFF)
+        WRITE_SHORT 0x246 (kit & 0xFFFF)
+    END ELSE PATCH_IF kit < "-1" BEGIN
+        PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to kit (valid values are between 0 to 255)"
+    END
+
     PATCH_IF save_vs_death != "-999" BEGIN
         WRITE_BYTE 0x54 save_vs_death
     END
@@ -1129,9 +1241,96 @@ BEGIN
         WRITE_BYTE 0x236 level_3
     END
 
+    PATCH_IF NOT "%class_script%" STR_EQ "none" BEGIN
+        WRITE_ASCII 0x250 "%class_script%" #8
+    END
+
+    PATCH_IF NOT "%race_script%" STR_EQ "none" BEGIN
+        WRITE_ASCII 0x258 "%race_script%" #8
+    END
+
+    PATCH_IF NOT "%general_script%" STR_EQ "none" BEGIN
+        WRITE_ASCII 0x260 "%general_script%" #8
+    END
+
+    PATCH_IF NOT "%default_script%" STR_EQ "none" BEGIN
+        WRITE_ASCII 0x268 "%default_script%" #8
+    END
+
+    PATCH_IF NOT "%script_name%" STR_EQ "none" BEGIN
+        WRITE_ASCII 0x280 "%script_name%" #8
+    END
+
     PATCH_IF NOT "%dialog%" STR_EQ "none" BEGIN
         WRITE_ASCII 0x2cc "%dialog%" #8
     END
+
+    PATCH_IF NOT "%class_name%" STR_EQ "none" BEGIN
+
+        SET class_id = IDS_OF_SYMBOL(class "%class_name%")
+        PATCH_IF class_id != "-1" BEGIN
+            WRITE_BYTE 0x273 class_id
+        END ELSE BEGIN
+            PATCH_IF parse_warnings BEGIN
+                PATCH_WARN "[WARN]: Passed a non existent class %class_name% - (%class_id%) for the CRE file"
+            END
+        END
+
+    END
+
+    PATCH_IF NOT "%general_name%" STR_EQ "none" BEGIN
+
+        SET general_id = IDS_OF_SYMBOL(class "%general_name%")
+        PATCH_IF general_id != "-1" BEGIN
+            WRITE_BYTE 0x271 general_id
+        END ELSE BEGIN
+            PATCH_IF parse_warnings BEGIN
+                PATCH_WARN "[WARN]: Passed a non existent general %general_name% - (%general_id%) for the CRE file"
+            END
+        END
+
+    END
+
+    PATCH_IF NOT "%specific_name%" STR_EQ "none" BEGIN
+
+        SET specific_id = IDS_OF_SYMBOL(specific "%specific_name%")
+        PATCH_IF specific_id != "-1" BEGIN
+            WRITE_BYTE 0x274 specific_id
+        END ELSE BEGIN
+            PATCH_IF parse_warnings BEGIN
+                PATCH_WARN "[WARN]: Passed a non existent specific %specific_name% - (%specific_id%) for the CRE file"
+            END
+        END
+
+    END
+
+    PATCH_IF NOT "%gender_name%" STR_EQ "none" BEGIN
+
+        SET gender_id = IDS_OF_SYMBOL(gender "%gender_name%")
+        PATCH_IF gender_id != "-1" BEGIN
+            WRITE_BYTE 0x275 gender_id
+        END ELSE BEGIN
+            PATCH_IF parse_warnings BEGIN
+                PATCH_WARN "[WARN]: Passed a non existent gender %gender_name% - (%gender_id%) for the CRE file"
+            END
+        END
+
+    END
+
+    PATCH_IF NOT "%kit_name%" STR_EQ "none" BEGIN
+
+        SET kit_id = IDS_OF_SYMBOL(kit "%kit_name%")
+        PATCH_IF kit_id != "-1" BEGIN
+            WRITE_SHORT 0x244 ((kit_id >> 16) & 0xFFFF)
+            WRITE_SHORT 0x246 (kit_id & 0xFFFF)
+        END ELSE BEGIN
+            PATCH_IF parse_warnings BEGIN
+                PATCH_WARN "[WARN]: Passed a non existent gender %kit_name% - (%kit_id%) for the CRE file"
+            END
+        END
+
+    END
+
 END
 
 DEFINE_PATCH_FUNCTION ALTER_PROJECTILE
