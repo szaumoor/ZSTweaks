@@ -809,7 +809,12 @@ ACTION_IF NOT VARIABLE_IS_SET ~zs_vars_check~ BEGIN
         LAM f_plus
     END
 
-    // ----------------------------------------1HP GEAR BOOST------------------------------------------------- \\
+    // ----------------------------------------MISC GEAR BOOST------------------------------------------------- \\
+
+    ACTION_IF zst_1532_add_1hp != 0 AND zst_1532_add_1hp != 1 BEGIN
+        WARN "[WARN]: Setting to allow adding 1HP to gear should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_1hp%"
+        LAM f_plus
+    END
 
     ACTION_IF zst_1532_add_1hp_to_belts != 0 AND zst_1532_add_1hp_to_belts != 1 BEGIN
         WARN "[WARN]: Setting to allow adding 1HP to all belts should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_1hp_to_belts%"
@@ -845,6 +850,47 @@ ACTION_IF NOT VARIABLE_IS_SET ~zs_vars_check~ BEGIN
         WARN "[WARN]: Setting to allow adding 1HP to all shields should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_1hp_to_shields%"
         LAM f_plus
     END
+
+    ACTION_IF zst_1532_add_cr != 0 AND zst_1532_add_cr != 1 BEGIN
+        WARN "[WARN]: Setting to allow adding cold resist to gear should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_1hp%"
+        LAM f_plus
+    END
+
+    ACTION_IF zst_1532_add_3cr_to_body_armor != 0 AND zst_1532_add_3cr_to_body_armor != 1 BEGIN
+        WARN "[WARN]: Setting to allow adding 3% cold resistance to all body armor without existing cold resistance should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_3cr_to_body_armor%"
+        LAM f_plus
+    END
+
+    ACTION_IF zst_1532_add_2cr_to_boots != 0 AND zst_1532_add_2cr_to_boots != 1 BEGIN
+        WARN "[WARN]: Setting to allow adding 2% cold resistance to all boots without existing cold resistance should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_2cr_to_boots%"
+        LAM f_plus
+    END
+
+    ACTION_IF zst_1532_add_2cr_to_cloaks != 0 AND zst_1532_add_2cr_to_cloaks != 1 BEGIN
+        WARN "[WARN]: Setting to allow adding 2% cold resistance to all cloaks without existing cold resistance should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_2cr_to_cloaks%"
+        LAM f_plus
+    END
+
+    ACTION_IF zst_1532_add_1cr_to_bracers != 0 AND zst_1532_add_1cr_to_bracers != 1 BEGIN
+        WARN "[WARN]: Setting to allow adding 1% cold resistance to all gloves and bracers without existing cold resistance should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_1cr_to_bracers%"
+        LAM f_plus
+    END
+
+    ACTION_IF zst_1532_add_1hp_to_helmets != 0 AND zst_1532_add_1hp_to_helmets != 1 BEGIN
+        WARN "[WARN]: Setting to allow adding 1% cold resistance to all headgear without existing cold resistance should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_1hp_to_helmets%"
+        LAM f_plus
+    END
+
+    ACTION_IF zst_1532_add_1cr_to_belts != 0 AND zst_1532_add_1cr_to_belts != 1 BEGIN
+        WARN "[WARN]: Setting to allow adding 1% cold resistance to all belts without existing cold resistance should be set to 0 (disable) or 1 (enable). Actual value: %zst_1532_add_1cr_to_belts%"
+        LAM f_plus
+    END
+
+    ACTION_IF zst_1532_add_cr = 0 AND zst_1532_add_1hp = 0 BEGIN
+        WARN "[WARN]: No settings were allowed in component 1532, leading to no changes"
+        LAM f_plus
+    END
+
 
     // ----------------------------------------BASIC ROBES OVERHAUL------------------------------------------------- \\
 
@@ -1713,11 +1759,6 @@ ACTION_IF NOT VARIABLE_IS_SET ~zs_vars_check~ BEGIN
 
     // ----------------------------------------BLADE SKALD SWASH TEMPUS------------------------------------------------- \\
 
-    ACTION_IF (zst_2260_allow_blade + zst_2260_allow_skald + zst_2260_allow_swash + zst_2260_allow_tempus) = 0 BEGIN
-        WARN "[WARN]: Settings to boost Swashkaltempublades have no settings set to 1, rending the component useless."
-        LAM f_plus
-    END
-
     ACTION_IF zst_2260_allow_blade != 0 AND zst_2260_allow_blade != 1 BEGIN
         WARN "[WARN]: Setting to boost Blades should be set to 0 (disable) or 1 (enable). Actual value: %zst_2260_allow_blade%"
         LAM f_plus
@@ -1735,6 +1776,11 @@ ACTION_IF NOT VARIABLE_IS_SET ~zs_vars_check~ BEGIN
 
     ACTION_IF zst_2260_allow_tempus != 0 AND zst_2260_allow_tempus != 1 BEGIN
         WARN "[WARN]: Setting to boost Priest of Tempus should be set to 0 (disable) or 1 (enable). Actual value: %zst_2260_allow_tempus%"
+        LAM f_plus
+    END
+
+    ACTION_IF zst_2260_allow_blade=0 AND zst_2260_allow_skald=0 AND zst_2260_allow_swash=0 AND zst_2260_allow_tempus=0 BEGIN
+        WARN "[WARN]: Settings to boost Swashkaltempublades have no settings set to 1, rending the component useless."
         LAM f_plus
     END
 

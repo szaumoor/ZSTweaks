@@ -149,14 +149,22 @@ OUTER_SET zst_1546_buckler_wizards                      = "1" // allows wizard c
 OUTER_SET zst_1600_backstab_no_invis_requirement_only = "0"
 
 // allowances for the 1 HP bonus to wearables
+OUTER_SET zst_1532_add_1hp               = "1"
 OUTER_SET zst_1532_add_1hp_to_belts      = "1"
 OUTER_SET zst_1532_add_1hp_to_boots      = "1"
 OUTER_SET zst_1532_add_1hp_to_bracers    = "1"
-// additional allowances (off by default)
 OUTER_SET zst_1532_add_1hp_to_body_armor = "0"
 OUTER_SET zst_1532_add_1hp_to_cloaks     = "0"
 OUTER_SET zst_1532_add_1hp_to_helmets    = "0"
 OUTER_SET zst_1532_add_1hp_to_shields    = "0"
+
+OUTER_SET zst_1532_add_cr                = "1"
+OUTER_SET zst_1532_add_3cr_to_body_armor = "1"
+OUTER_SET zst_1532_add_2cr_to_boots      = "1"
+OUTER_SET zst_1532_add_2cr_to_cloaks     = "1"
+OUTER_SET zst_1532_add_1cr_to_bracers    = "1"
+OUTER_SET zst_1532_add_1hp_to_helmets    = "1"
+OUTER_SET zst_1532_add_1cr_to_belts      = "1"
 
 // specifics for morale break enforcement for charname and other player-created characters
 OUTER_SET zst_592_morale_break          = "3" // Most NPC break at 5, except Minsc who breaks at 2, and Sarevok who breaks at 1
@@ -379,6 +387,8 @@ OUTER_SET zst_508_restoration_stat_drain = "1"
 OUTER_SET zst_508_restoration_overhaul   = "1"
 
 OUTER_SET zst_5400_use_iwd_animation = "1"
+
+OUTER_SET zst_5440_cloud_pestilence_non_evil = "0"
 
 /////////////////////////////// NPC Tweaks \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 
