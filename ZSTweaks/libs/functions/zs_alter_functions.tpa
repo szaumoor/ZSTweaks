@@ -784,11 +784,15 @@ INT_VAR
     ac_effective        = "-999"
     ac_effective_plus   = 0
     ac                  = "-9999"
-    ac_plus             = "-9999"
+    ac_plus             = 0
     ac_crushing         = "-999"
+    ac_crushing_plus    = 0
     ac_missile          = "-999"
+    ac_missile_plus     = 0
     ac_piercing         = "-999"
+    ac_piercing_plus    = 0
     ac_slashing         = "-999"
+    ac_slashing_plus    = 0
 
     //////
     health              = "-1"
@@ -800,31 +804,50 @@ INT_VAR
 
     /////
     lore                = "-1"
+    lore_plus           = 0
     apr                 = "-1"
     thac0               = "-129"
     thac0_plus          = 0
 
     /////
-    fire_resist        = "-129"
-    cold_resist        = "-129"
-    electricity_resist = "-129"
-    acid_resist        = "-129"
-    magic_resist       = "-129"
-    magic_fire_resist  = "-129"
-    magic_cold_resist  = "-129"
-    slashing_resist    = "-129"
-    crushing_resist    = "-129"
-    piercing_resist    = "-129"
-    missile_resist     = "-129"
+    fire_resist             = "-129"
+    fire_resist_plus        = 0
+    cold_resist             = "-129"
+    cold_resist_plus        = 0
+    electricity_resist      = "-129"
+    electricity_resist_plus = 0
+    acid_resist             = "-129"
+    acid_resist_plus        = 0
+    magic_resist            = "-129"
+    magic_resist_plus       = 0
+    magic_fire_resist       = "-129"
+    magic_fire_resist_plus  = 0
+    magic_cold_resist       = "-129"
+    magic_cold_resist_plus  = 0
+    slashing_resist         = "-129"
+    slashing_resist_plus    = 0
+    crushing_resist         = "-129"
+    crushing_resist_plus    = 0
+    piercing_resist         = "-129"
+    piercing_resist_plus    = 0
+    missile_resist          = "-129"
+    missile_resist_plus     = 0
 
     /////
-    hide_shadows       = "-1"
-    move_silently      = "-1"
-    pickpocket         = "-1"
-    find_traps         = "-1"
-    set_traps          = "-1"
-    detect_illusion    = "-1"
-    open_locks         = "-1"
+    hide_shadows         = "-1"
+    hide_shadows_plus    = 0
+    move_silently        = "-1"
+    move_silently_plus   = 0
+    pickpocket           = "-1"
+    pickpocket_plus      = 0
+    find_traps           = "-1"
+    find_traps_plus      = 0
+    set_traps            = "-1"
+    set_traps_plus       = 0
+    detect_illusion      = "-1"
+    detect_illusion_plus = 0
+    open_locks           = "-1"
+    open_locks_plus      = 0
 
     /////
     class               = "-1"
@@ -851,8 +874,11 @@ INT_VAR
 
     //////
     level_1             = "-1"
+    level_1_plus        = 0
     level_2             = "-1"
+    level_2_plus        = 0
     level_3             = "-1"
+    level_3_plus        = 0
 
     /////
     strength            = "-1"
@@ -943,7 +969,7 @@ BEGIN
     END
 
     PATCH_IF ac_natural_plus != 0 BEGIN
-        WRITE_SHORT 0x46 (THIS + ac_natural_plus)
+        WRITE_SHORT 0x46 (STHIS + ac_natural_plus)
     END
 
     PATCH_IF ac_effective != "-999" BEGIN
@@ -951,33 +977,49 @@ BEGIN
     END
 
     PATCH_IF ac_effective_plus != 0 BEGIN
-        WRITE_SHORT 0x48 (THIS + ac_effective_plus)
+        WRITE_SHORT 0x48 (STHIS + ac_effective_plus)
     END
 
-    PATCH_IF ac != "-999" BEGIN
+    PATCH_IF ac != "-9999" BEGIN
         WRITE_SHORT 0x46 ac
         WRITE_SHORT 0x48 ac
     END
 
     PATCH_IF ac_plus != 0 BEGIN
-        WRITE_SHORT 0x46 (THIS + ac_plus)
-        WRITE_SHORT 0x48 (THIS + ac_plus)
+        WRITE_SHORT 0x46 (STHIS + ac_plus)
+        WRITE_SHORT 0x48 (STHIS + ac_plus)
     END
 
     PATCH_IF ac_crushing != "-999" BEGIN
         WRITE_SHORT 0x4a ac_crushing
     END
 
+    PATCH_IF ac_crushing_plus != 0 BEGIN
+        WRITE_SHORT 0x4a (STHIS + ac_crushing_plus)
+    END
+
     PATCH_IF ac_missile != "-999" BEGIN
         WRITE_SHORT 0x4c ac_missile
+    END
+
+    PATCH_IF ac_missile_plus != 0 BEGIN
+        WRITE_SHORT 0x4c (STHIS + ac_missile_plus)
     END
 
     PATCH_IF ac_piercing != "-999" BEGIN
         WRITE_SHORT 0x4e ac_piercing
     END
 
+    PATCH_IF ac_piercing_plus != 0 BEGIN
+        WRITE_SHORT 0x4e (STHIS + ac_piercing_plus)
+    END
+
     PATCH_IF ac_slashing != "-999" BEGIN
-        WRITE_SHORT 0x50 ac_crushing
+        WRITE_SHORT 0x50 ac_slashing
+    END
+
+    PATCH_IF ac_slashing_plus != 0 BEGIN
+        WRITE_SHORT 0x50 (STHIS + ac_slashing_plus)
     END
 
     PATCH_IF gender > "-1" BEGIN
@@ -999,7 +1041,7 @@ BEGIN
     END
 
     PATCH_IF current_health_plus != 0 BEGIN
-        WRITE_SHORT 0x24 (THIS + current_health_plus)
+        WRITE_SHORT 0x24 (STHIS + current_health_plus)
     END
 
     PATCH_IF max_health > "-1" BEGIN
@@ -1020,7 +1062,7 @@ BEGIN
     END
 
     PATCH_IF health_plus != 0 BEGIN
-        WRITE_SHORT 0x24 (THIS + health_plus)
+        WRITE_SHORT 0x24 (STHIS + health_plus)
         WRITE_SHORT 0x26 (THIS + health_plus)
     END
 
@@ -1041,7 +1083,7 @@ BEGIN
     END
 
     PATCH_IF thac0_plus != 0 BEGIN
-        WRITE_BYTE 0x52 (THIS + thac0_plus)
+        WRITE_BYTE 0x52 (STHIS + thac0_plus)
     END
 
     PATCH_IF hide_shadows >= 0 AND hide_shadows <= 255 BEGIN
@@ -1052,12 +1094,20 @@ BEGIN
         END
     END
 
+    PATCH_IF hide_shadows_plus != 0 BEGIN
+        WRITE_BYTE 0x45 (THIS + hide_shadows_plus)
+    END
+
     PATCH_IF detect_illusion >= 0 AND detect_illusion <= 255 BEGIN
         WRITE_BYTE 0x64 detect_illusion
     END ELSE BEGIN
         PATCH_IF detect_illusion != "-1" BEGIN
             PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to detect_illusion (valid values are between 0 to 255)"
         END
+    END
+
+    PATCH_IF detect_illusion_plus != 0 BEGIN
+        WRITE_BYTE 0x64 (THIS + detect_illusion_plus)
     END
 
     PATCH_IF set_traps >= 0 AND set_traps <= 255 BEGIN
@@ -1068,12 +1118,20 @@ BEGIN
         END
     END
 
+    PATCH_IF set_traps_plus != 0 BEGIN
+        WRITE_BYTE 0x65 (THIS + set_traps_plus)
+    END
+
     PATCH_IF lore >= 0 AND lore <= 255 BEGIN
         WRITE_BYTE 0x66 lore
     END ELSE BEGIN
         PATCH_IF lore != "-1" BEGIN
             PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to lore (valid values are between 0 to 255)"
         END
+    END
+
+    PATCH_IF lore_plus != 0 BEGIN
+        WRITE_BYTE 0x66 (THIS + lore_plus)
     END
 
     PATCH_IF open_locks >= 0 AND open_locks <= 255 BEGIN
@@ -1084,12 +1142,20 @@ BEGIN
         END
     END
 
+    PATCH_IF open_locks_plus != 0 BEGIN
+        WRITE_BYTE 0x67 (THIS + open_locks_plus)
+    END
+
     PATCH_IF move_silently >= 0 AND move_silently <= 255 BEGIN
         WRITE_BYTE 0x68 move_silently
     END ELSE BEGIN
         PATCH_IF move_silently != "-1" BEGIN
             PATCH_FAIL "[FAIL]: Passed an out-of-bounds value to move_silently (valid values are between 0 to 255)"
         END
+    END
+
+    PATCH_IF move_silently_plus != 0 BEGIN
+        WRITE_BYTE 0x68 (THIS + move_silently_plus)
     END
 
     PATCH_IF find_traps >= 0 AND find_traps <= 255 BEGIN
@@ -1100,6 +1166,10 @@ BEGIN
         END
     END
 
+    PATCH_IF find_traps_plus != 0 BEGIN
+        WRITE_BYTE 0x69 (THIS + find_traps_plus)
+    END
+
     PATCH_IF pickpocket >= 0 AND pickpocket <= 255 BEGIN
         WRITE_BYTE 0x6a pickpocket
     END ELSE BEGIN
@@ -1108,48 +1178,96 @@ BEGIN
         END
     END
 
+    PATCH_IF pickpocket_plus != 0 BEGIN
+        WRITE_BYTE 0x6a (THIS + pickpocket_plus)
+    END
+
     PATCH_IF fire_resist != "-129" BEGIN
         WRITE_BYTE 0x59 fire_resist
+    END
+
+    PATCH_IF fire_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x59 (STHIS + fire_resist_plus)
     END
 
     PATCH_IF cold_resist != "-129" BEGIN
         WRITE_BYTE 0x5a cold_resist
     END
 
+    PATCH_IF cold_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x5a (STHIS + cold_resist_plus)
+    END
+
     PATCH_IF electricity_resist != "-129" BEGIN
         WRITE_BYTE 0x5b electricity_resist
+    END
+
+    PATCH_IF electricity_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x5b (STHIS + electricity_resist_plus)
     END
 
     PATCH_IF acid_resist != "-129" BEGIN
         WRITE_BYTE 0x5c acid_resist
     END
 
+    PATCH_IF acid_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x5c (STHIS + acid_resist_plus)
+    END
+
     PATCH_IF magic_resist != "-129" BEGIN
         WRITE_BYTE 0x5d magic_resist
+    END
+
+    PATCH_IF magic_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x5d (STHIS + magic_resist_plus)
     END
 
     PATCH_IF magic_fire_resist != "-129" BEGIN
         WRITE_BYTE 0x5e magic_fire_resist
     END
 
+    PATCH_IF magic_fire_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x5e (STHIS + magic_fire_resist_plus)
+    END
+
     PATCH_IF magic_cold_resist != "-129" BEGIN
         WRITE_BYTE 0x5f magic_cold_resist
+    END
+
+    PATCH_IF magic_cold_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x5f (STHIS + magic_cold_resist_plus)
     END
 
     PATCH_IF slashing_resist != "-129" BEGIN
         WRITE_BYTE 0x60 slashing_resist
     END
 
+    PATCH_IF slashing_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x60 (STHIS + slashing_resist_plus)
+    END
+
     PATCH_IF crushing_resist != "-129" BEGIN
         WRITE_BYTE 0x61 crushing_resist
+    END
+
+    PATCH_IF crushing_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x61 (STHIS + crushing_resist_plus)
     END
 
     PATCH_IF piercing_resist != "-129" BEGIN
         WRITE_BYTE 0x62 piercing_resist
     END
 
+    PATCH_IF piercing_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x62 (STHIS + piercing_resist_plus)
+    END
+
     PATCH_IF missile_resist != "-129" BEGIN
         WRITE_BYTE 0x63 missile_resist
+    END
+
+    PATCH_IF missile_resist_plus != 0 BEGIN
+        WRITE_BYTE 0x63 (STHIS + missile_resist_plus)
     END
 
     PATCH_IF alignment > "-1" AND alignment <= 255 BEGIN
@@ -1194,7 +1312,7 @@ BEGIN
     END
 
     PATCH_IF save_vs_death_plus != 0 BEGIN
-        WRITE_BYTE 0x54 (THIS + save_vs_death_plus)
+        WRITE_BYTE 0x54 (STHIS + save_vs_death_plus)
     END
 
     PATCH_IF save_vs_rod != "-999" BEGIN
@@ -1202,7 +1320,7 @@ BEGIN
     END
 
     PATCH_IF save_vs_rod_plus != 0 BEGIN
-        WRITE_BYTE 0x55 (THIS + save_vs_rod_plus)
+        WRITE_BYTE 0x55 (STHIS + save_vs_rod_plus)
     END
 
     PATCH_IF save_vs_poly != "-999" BEGIN
@@ -1210,7 +1328,7 @@ BEGIN
     END
 
     PATCH_IF save_vs_poly_plus != 0 BEGIN
-        WRITE_BYTE 0x56 (THIS + save_vs_poly_plus)
+        WRITE_BYTE 0x56 (STHIS + save_vs_poly_plus)
     END
 
     PATCH_IF save_vs_spell != "-999" BEGIN
@@ -1218,31 +1336,43 @@ BEGIN
     END
 
     PATCH_IF save_vs_spell_plus != 0 BEGIN
-        WRITE_BYTE 0x58 (THIS + save_vs_spell_plus)
+        WRITE_BYTE 0x58 (STHIS + save_vs_spell_plus)
     END
 
     PATCH_IF save_vs_all_plus != 0 BEGIN
-        WRITE_BYTE 0x54 (THIS + save_vs_all_plus)
-        WRITE_BYTE 0x55 (THIS + save_vs_all_plus)
-        WRITE_BYTE 0x56 (THIS + save_vs_all_plus)
-        WRITE_BYTE 0x57 (THIS + save_vs_all_plus)
-        WRITE_BYTE 0x58 (THIS + save_vs_all_plus)
+        WRITE_BYTE 0x54 (STHIS + save_vs_all_plus)
+        WRITE_BYTE 0x55 (STHIS + save_vs_all_plus)
+        WRITE_BYTE 0x56 (STHIS + save_vs_all_plus)
+        WRITE_BYTE 0x57 (STHIS + save_vs_all_plus)
+        WRITE_BYTE 0x58 (STHIS + save_vs_all_plus)
     END
 
-    PATCH_IF level_1 > "-1" AND level1 <= 255 BEGIN
+    PATCH_IF level_1 > "-1" AND level_1 <= 255 BEGIN
         WRITE_BYTE 0x234 level_1
     END
 
-    PATCH_IF level_2 > "-1" AND level2 <= 255 BEGIN
+    PATCH_IF level_1_plus != 0 BEGIN
+        WRITE_BYTE 0x234 (THIS + level_1_plus)
+    END
+
+    PATCH_IF level_2 > "-1" AND level_2 <= 255 BEGIN
         WRITE_BYTE 0x235 level_2
     END
 
-    PATCH_IF level_3 > "-1" AND level3 <= 255 BEGIN
+    PATCH_IF level_2_plus != 0 BEGIN
+        WRITE_BYTE 0x235 (THIS + level_2_plus)
+    END
+
+    PATCH_IF level_3 > "-1" AND level_3 <= 255 BEGIN
         WRITE_BYTE 0x236 level_3
     END
 
-    PATCH_IF NOT "%class_script%" STR_EQ "none" BEGIN
-        WRITE_ASCII 0x250 "%class_script%" #8
+    PATCH_IF level_3_plus != 0 BEGIN
+        WRITE_BYTE 0x236 (THIS + level_3_plus)
+    END
+
+    PATCH_IF VARIABLE_IS_SET "class_script" AND NOT "%class_script%" STR_EQ "none" BEGIN
+        WRITE_EVALUATED_ASCII 0x250 "%class_script%" #8
     END
 
     PATCH_IF NOT "%race_script%" STR_EQ "none" BEGIN
