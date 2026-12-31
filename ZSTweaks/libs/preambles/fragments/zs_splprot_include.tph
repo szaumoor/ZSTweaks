@@ -197,28 +197,28 @@ ACTION_IF !VARIABLE_IS_SET zs_splprot BEGIN
 
     ACTION_IF NOT ZS_MARKER_FILE_EXISTS BEGIN
 
-        APPEND ~splprot.2da~ ~ZS_SLASHINGIMMUNITY%TAB%0x104%TAB%%zs_slashingresist_>=100%%TAB%%zs_slashingresist_<128%~
+        APPEND ~splprot.2da~ ~ZS_SLASHINGIMMUNITY%TAB%0x103%TAB%%zs_slashingresist_>=100%%TAB%%zs_slashingresist_<128%~
         UNLESS ~ZS_SLASHINGIMMUNITY~
 
-        APPEND ~splprot.2da~ ~ZS_CRUSHINGIMMUNITY%TAB%0x104%TAB%%zs_crushingresist_>=100%%TAB%%zs_crushingresist_<128%~
+        APPEND ~splprot.2da~ ~ZS_CRUSHINGIMMUNITY%TAB%0x103%TAB%%zs_crushingresist_>=100%%TAB%%zs_crushingresist_<128%~
         UNLESS ~ZS_CRUSHINGIMMUNITY~
 
-        APPEND ~splprot.2da~ ~ZS_PIERCINGIMMUNITY%TAB%0x104%TAB%%zs_piercingresist_>=100%%TAB%%zs_piercingresist_<128%~
+        APPEND ~splprot.2da~ ~ZS_PIERCINGIMMUNITY%TAB%0x103%TAB%%zs_piercingresist_>=100%%TAB%%zs_piercingresist_<128%~
         UNLESS ~ZS_PIERCINGIMMUNITY~
 
-        APPEND ~splprot.2da~ ~ZS_MISSILEIMMUNITY%TAB%0x104%TAB%%zs_missileresist_>=100%%TAB%%zs_missileresist_<128%~
+        APPEND ~splprot.2da~ ~ZS_MISSILEIMMUNITY%TAB%0x103%TAB%%zs_missileresist_>=100%%TAB%%zs_missileresist_<128%~
         UNLESS ~ZS_MISSILEIMMUNITY~
 
-        APPEND ~splprot.2da~ ~ZS_ELECTRICIMMUNITY%TAB%0x104%TAB%%zs_electricresist_>=100%%TAB%%zs_electricresist_<128%~
+        APPEND ~splprot.2da~ ~ZS_ELECTRICIMMUNITY%TAB%0x103%TAB%%zs_electricresist_>=100%%TAB%%zs_electricresist_<128%~
         UNLESS ~ZS_ELECTRICIMMUNITY~
 
-        APPEND ~splprot.2da~ ~ZS_COLDIMMUNITY%TAB%0x104%TAB%%zs_coldresist_>=100%%TAB%%zs_coldresist_<128%~
+        APPEND ~splprot.2da~ ~ZS_COLDIMMUNITY%TAB%0x103%TAB%%zs_coldresist_>=100%%TAB%%zs_coldresist_<128%~
         UNLESS ~ZS_COLDIMMUNITY~
 
-        APPEND ~splprot.2da~ ~ZS_FIREIMMUNITY%TAB%0x104%TAB%%zs_fireresist_>=100%%TAB%%zs_fireresist_<128%~
+        APPEND ~splprot.2da~ ~ZS_FIREIMMUNITY%TAB%0x103%TAB%%zs_fireresist_>=100%%TAB%%zs_fireresist_<128%~
         UNLESS ~ZS_FIREIMMUNITY~
 
-        APPEND ~splprot.2da~ ~ZS_ACIDIMMUNITY%TAB%0x104%TAB%%zs_acidresist_>=100%%TAB%%zs_acidresist_<128%~
+        APPEND ~splprot.2da~ ~ZS_ACIDIMMUNITY%TAB%0x103%TAB%%zs_acidresist_>=100%%TAB%%zs_acidresist_<128%~
         UNLESS ~ZS_ACIDIMMUNITY~
 
         APPEND ~splprot.2da~ ~ZS_CLASS_THIEF_OR_BARD_ALL%TAB%0x103%TAB%%zs_class_thief%%TAB%%zs_class_bard_all%~
